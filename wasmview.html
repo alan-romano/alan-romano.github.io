@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Alan Romano | WasmView</title>
+  <meta name="Description" content="WasmView: Visual Testing for WebAssembly Applications">
+  <link rel="icon" type="image/x-icon" href="/favicon.ico">
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/manifest.json">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="stylesheet" href="/css/site.min.css">
+  <script>try { const theme = localStorage.getItem('theme'); document.documentElement.setAttribute('data-theme', theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')); } catch { document.documentElement.setAttribute('data-theme', 'light'); }</script>
+  <script src="/js/components/icons.js"></script>
+  <script src="/js/components/site-header.js"></script>
+  <script src="/js/components/paper-links.js"></script>
+  <script src="/js/components/video-embed.js"></script>
+  <script type="speculationrules">
+  {
+    "prerender": [
+      {
+        "where": {
+          "and": [
+            { "href_matches": "/*" },
+            { "not": { "href_matches": ["/papers/*", "*.pdf", "https://*"] } }
+          ]
+        },
+        "eagerness": "moderate"
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <div class="App">
+    <site-header></site-header>
+
+    <main class="container">
+      <div>
+        <h1 class="title title-fit">WasmView: Visual Testing for WebAssembly Applications</h1>
+
+        <video-embed youtube="kjKxL7L7zxI"
+                     frame-title="wasmview-demo"
+                     alt="WasmView Demo Video"
+                     transition-name="wasmview-preview"></video-embed>
+
+        <div class="readable-content">
+          <paper-links doi="10.1145/3377812.3382155"
+                       pdf="/WasmView_Visual_Testing_for_WebAssembly_Applications.pdf"></paper-links>
+
+          <p>
+            WasmView is a tool meant to help WebAssembly developers understand the cross-language interaction between a WebAssembly module and the JavaScript code supporting it.
+          </p>
+          <br>
+          <p>
+            The source code for the tool and instructions for installation are available at its&nbsp;<a href="https://github.com/wasmview/wasmview.github.io" target="_blank" rel="noopener noreferrer">GitHub repo</a>.
+          </p>
+          <br><br>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="/js/register-sw.js"></script>
+</body>
+</html>

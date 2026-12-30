@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Alan Romano | Wobfuscator</title>
+  <meta name="Description" content="Wobfuscator: Obfuscating JavaScript Malware via Opportunistic Translation to WebAssembly">
+  <link rel="icon" type="image/x-icon" href="/favicon.ico">
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/manifest.json">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="stylesheet" href="/css/site.min.css">
+  <script>try { const theme = localStorage.getItem('theme'); document.documentElement.setAttribute('data-theme', theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')); } catch { document.documentElement.setAttribute('data-theme', 'light'); }</script>
+  <script src="/js/components/icons.js"></script>
+  <script src="/js/components/site-header.js"></script>
+  <script src="/js/components/paper-links.js"></script>
+  <script src="/js/components/video-embed.js"></script>
+  <script type="speculationrules">
+  {
+    "prerender": [
+      {
+        "where": {
+          "and": [
+            { "href_matches": "/*" },
+            { "not": { "href_matches": ["/papers/*", "*.pdf", "https://*"] } }
+          ]
+        },
+        "eagerness": "moderate"
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <div class="App">
+    <site-header></site-header>
+
+    <main class="container">
+      <div>
+        <h1 class="title title-fit">Wobfuscator: Obfuscating JavaScript Malware via Opportunistic Translation to WebAssembly</h1>
+
+        <video-embed youtube="Y5WfulCMRoo"
+                     frame-title="wobfuscator-demo"
+                     alt="Wobfuscator Demo Video"></video-embed>
+
+        <div class="readable-content">
+          <paper-links doi="10.1109/SP46214.2022.9833626"
+                       pdf="/Wobfuscator_Obfuscating_JavaScript_Malware_via_Opportunistic_Translation_to_WebAssembly.pdf"></paper-links>
+
+          <p>
+            Wobfuscator is an obfsucation tool that hides malicious JavaScript code in WebAssembly modules. For appropriate code snippets, the JavaScript code is opportunistically translated to WebAssembly in a way that preserves the original semantic meaning. We show that our obfuscation techniques can effectively reduce the ability of four state-of-the-art JavaScript malware detectors, &nbsp;<a href="https://dl.acm.org/doi/abs/10.1145/1920261.1920267" target="_blank" rel="noopener noreferrer">Cujo</a>, &nbsp;<a href="https://dl.acm.org/doi/10.5555/2028067.2028070" target="_blank" rel="noopener noreferrer">Zozzle</a>, &nbsp;<a href="https://doi.org/10.1007/978-3-319-93411-2_14" target="_blank" rel="noopener noreferrer">JaSt</a>, and &nbsp;<a href="https://dl.acm.org/doi/10.1145/3359789.3359813" target="_blank" rel="noopener noreferrer">JStap</a>, to identify the hidden malware.
+          </p>
+          <br>
+          <p>
+            The detection results data and projects used can be found on the project's &nbsp;<a href="https://github.com/js2wasm-obfuscator/translator" target="_blank" rel="noopener noreferrer">GitHub repo</a>. For security-focused resarchers who want access to the Wobfuscator code, we ask that you send a request to the first author's email address.
+          </p>
+          <br><br>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="/js/register-sw.js"></script>
+</body>
+</html>

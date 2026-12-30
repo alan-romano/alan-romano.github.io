@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Alan Romano | Projects</title>
+  <meta name="Description" content="A list of research projects accepted for publication.">
+  <link rel="icon" type="image/x-icon" href="/favicon.ico">
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/manifest.json">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="stylesheet" href="/css/site.min.css">
+  <script>try { const theme = localStorage.getItem('theme'); document.documentElement.setAttribute('data-theme', theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')); } catch { document.documentElement.setAttribute('data-theme', 'light'); }</script>
+  <script src="/js/components/icons.js"></script>
+  <script src="/js/components/site-header.js"></script>
+  <script src="/js/components/project-card.js"></script>
+  <script type="speculationrules">
+  {
+    "prerender": [
+      {
+        "where": {
+          "and": [
+            { "href_matches": "/*" },
+            { "not": { "href_matches": ["/papers/*", "*.pdf", "https://*"] } }
+          ]
+        },
+        "eagerness": "moderate"
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <div class="App">
+    <site-header></site-header>
+
+    <main class="container">
+      <div>
+        <h1 class="title">Projects</h1>
+        <div class="grid is-col-min-10">
+
+          <!-- WebAssembly Function Inlining -->
+          <div class="cell">
+            <project-card heading="WebAssembly Function Inlining"
+                          href="/function-inlining.html"
+                          description="We investigate the counterinutuitive runtime effects of function inlining optimizations when applied on WebAssembly modules. This optimization can interfere with the browser tiering-up process used in the Chromium and Firefox browsers."
+                          pdf="/When_Function_Inlining_Meets_WebAssembly__Counterintuitive_Impacts_on_Runtime_Performance.pdf"></project-card>
+          </div>
+
+          <!-- WASPur -->
+          <div class="cell">
+            <project-card heading="WASPur"
+                          href="/waspur.html"
+                          description="We collect WebAssembly modules from four real-world sources: Websites, Firefox Add-ons, Chrome Extensions, and GitHub repos. We use these modules to construct a classifier that labels the likely purpose of a WebAssembly function."
+                          pdf="/Automated_WebAssembly_Function_Purpose_Identification_With_Semantics-Aware_Analysis.pdf"></project-card>
+          </div>
+
+          <!-- Wobfuscator -->
+          <div class="cell">
+            <project-card heading="Wobfuscator"
+                          href="/wobfuscator.html"
+                          description="We develop an obfsucation tool, Wobfuscator, that partially translates JavaScript malware to WebAssembly."
+                          pdf="/Wobfuscator_Obfuscating_JavaScript_Malware_via_Opportunistic_Translation_to_WebAssembly.pdf"></project-card>
+          </div>
+
+          <!-- Compiler Bugs -->
+          <div class="cell">
+            <project-card heading="WebAssembly Compiler Bug Study"
+                          href="/compiler-bugs.html"
+                          description="We perform an empirical study on the bugs arising in WebAssembly compilers."
+                          pdf="/An_Empirical_Study_of_Bugs_in_WebAssembly_Compilers.pdf"></project-card>
+          </div>
+
+          <!-- Flaky UI Tests -->
+          <div class="cell">
+            <project-card heading="Flaky UI Tests"
+                          href="/flakyui.html"
+                          description="We perform an empirical study on flakiness arising in UI tests. We focus on the root cause of the flakiness, the manifestation strategy to reporduce the flakiness, and the fixing strategy."
+                          pdf="https://arxiv.org/abs/2103.02669"
+                          pdf-label="Paper Link"></project-card>
+          </div>
+
+          <!-- MinerRay -->
+          <div class="cell">
+            <project-card heading="MinerRay"
+                          href="/minerray.html"
+                          description="This tool can detect malicious WebAssembly- and JavaScript-based cryptominers hidden in webpages."
+                          pdf="/MinerRay_Semantics_Aware_Analysis_for_Ever_Evolving_Cryptojacking_Detection.pdf"></project-card>
+          </div>
+
+          <!-- WASim -->
+          <div class="cell">
+            <project-card heading="WASim"
+                          href="/wasim.html"
+                          image="/images/WASimPreview.webp"
+                          image-alt="WASim Preview"
+                          transition-name="wasim-preview"
+                          description="This is a classifier that can predict the purpose of a given WebAssembly module from a set of 11 purpose labels."
+                          pdf="/WASim_Understanding_WebAssembly_Applications_through_Classification.pdf"></project-card>
+          </div>
+
+          <!-- WasmView -->
+          <div class="cell">
+            <project-card heading="WasmView"
+                          href="/wasmview.html"
+                          image="/images/WasmViewPreview.webp"
+                          image-alt="WasmView Preview"
+                          transition-name="wasmview-preview"
+                          description="This tool allows WebAssembly developers to visualize the interaction between WebAssembly and JavaScript within a given web app."
+                          pdf="/WasmView_Visual_Testing_for_WebAssembly_Applications.pdf"></project-card>
+          </div>
+
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="/js/register-sw.js"></script>
+</body>
+</html>

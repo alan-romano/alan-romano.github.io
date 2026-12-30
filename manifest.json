@@ -1,0 +1,21 @@
+{
+  "name": "Alan Romano's Personal Website",
+  "short_name": "AlanSite",
+  "description": "Personal website of Alan Romano. This website lists my research projects and my resume.",
+  "start_url": "/",
+  "display": "standalone",
+  "theme_color": "#ffffff",
+  "background_color": "#fbfbfb",
+  "icons": [
+    {
+      "src": "android-chrome-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "android-chrome-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

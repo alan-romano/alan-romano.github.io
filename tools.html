@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Alan Romano | Tools</title>
+  <meta name="Description" content="A list of small, simple utilties that are useful to have when performing data collection.">
+  <link rel="icon" type="image/x-icon" href="/favicon.ico">
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/manifest.json">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="stylesheet" href="/css/site.min.css">
+  <script>try { const theme = localStorage.getItem('theme'); document.documentElement.setAttribute('data-theme', theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')); } catch { document.documentElement.setAttribute('data-theme', 'light'); }</script>
+  <script src="/js/components/icons.js"></script>
+  <script src="/js/components/site-header.js"></script>
+  <script src="/js/components/project-card.js"></script>
+  <script type="speculationrules">
+  {
+    "prerender": [
+      {
+        "where": {
+          "and": [
+            { "href_matches": "/*" },
+            { "not": { "href_matches": ["/papers/*", "*.pdf", "https://*"] } }
+          ]
+        },
+        "eagerness": "moderate"
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <div class="App">
+    <site-header></site-header>
+
+    <main class="container">
+      <div>
+        <h1 class="title">Tools</h1>
+        <div class="grid is-col-min-10">
+
+          <!-- Set Difference App -->
+          <div class="cell">
+            <project-card heading="Set Difference App"
+                          href="/setdiff.html"
+                          image="/images/SetDiffPreview.webp"
+                          image-alt="Set Difference App Preview"
+                          description="This app takes in two pieces of texts containing multiple items and finds the combination or difference among them."></project-card>
+          </div>
+
+          <!-- Newline Escape App -->
+          <div class="cell">
+            <project-card heading="Newline Escape App"
+                          href="/newline.html"
+                          description="This app takes in piece of text and escapes the newline breaks to return a one-line string."></project-card>
+          </div>
+
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="/js/register-sw.js"></script>
+</body>
+</html>

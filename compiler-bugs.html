@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Alan Romano | WebAssembly Compiler Bug Study</title>
+  <meta name="Description" content="An Empirical Study of Bugs in WebAssembly Compilers">
+  <link rel="icon" type="image/x-icon" href="/favicon.ico">
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/manifest.json">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="stylesheet" href="/css/site.min.css">
+  <script>try { const theme = localStorage.getItem('theme'); document.documentElement.setAttribute('data-theme', theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')); } catch { document.documentElement.setAttribute('data-theme', 'light'); }</script>
+  <script src="/js/components/icons.js"></script>
+  <script src="/js/components/site-header.js"></script>
+  <script src="/js/components/paper-links.js"></script>
+  <script type="speculationrules">
+  {
+    "prerender": [
+      {
+        "where": {
+          "and": [
+            { "href_matches": "/*" },
+            { "not": { "href_matches": ["/papers/*", "*.pdf", "https://*"] } }
+          ]
+        },
+        "eagerness": "moderate"
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <div class="App">
+    <site-header></site-header>
+
+    <main class="container">
+      <div>
+        <h1 class="title title-fit">An Empirical Study of Bugs in WebAssembly Compilers</h1>
+
+        <div class="readable-content">
+          <paper-links doi="10.1109/ASE51524.2021.9678776"
+                       pdf="/An_Empirical_Study_of_Bugs_in_WebAssembly_Compilers.pdf"></paper-links>
+
+          <p>
+            WebAssembly compilers are used to build WebAssembly modules from source code written in traditionally non-web languages. These compilers often provide library bindings to support accessing WebAPIs in the source language and accessing standard libraries on the web. As a result of this additional complexity, WebAssembly compilers face different challenges compared with traditional compilers of native langauges. These challenges can introduce new bugs into the compilers.
+          </p>
+          <br>
+          <p>
+            In order to understand the characteristics of these bugs, we conduct two empirical studies. First, we perform a qualitative study on the bugs in the most widely used WebAssembly compiler, Emscripten. We investigate 146 bug reports from Emscripten that are related to the unique challenges that WebAssembly compilers face. Second, we conduct a quantitative study of 1,054 bugs in three open-source WebAssembly compilers, AssemblyScript, Emscripten, and Rustc/Wasm-Bindgen. We analyze these bugs along three dimensions: lifecycle, impact, and sizes of bug-inducing inputs and bug fixes. We believe our analysis results will shed light on opportunities to design effective tools for testing and debugging WebAssembly compilers.
+          </p>
+          <br>
+          <p>
+            The data of our study can be found in the&nbsp;<a href="https://wasm-compiler-bugs.github.io" target="_blank" rel="noopener noreferrer">project website and GitHub repo</a>.
+          </p>
+          <br><br>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="/js/register-sw.js"></script>
+</body>
+</html>

@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Alan Romano | Set Difference App</title>
+  <meta name="Description" content="Calculate difference and union between two sets of text with configurable separators.">
+  <link rel="icon" type="image/x-icon" href="/favicon.ico">
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/manifest.json">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="stylesheet" href="/css/site.min.css">
+  <script>try { const theme = localStorage.getItem('theme'); document.documentElement.setAttribute('data-theme', theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')); } catch { document.documentElement.setAttribute('data-theme', 'light'); }</script>
+  <script src="/js/components/icons.js"></script>
+  <script src="/js/components/site-header.js"></script>
+  <script type="speculationrules">
+  {
+    "prerender": [
+      {
+        "where": {
+          "and": [
+            { "href_matches": "/*" },
+            { "not": { "href_matches": ["/papers/*", "*.pdf", "https://*"] } }
+          ]
+        },
+        "eagerness": "moderate"
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <div class="App">
+    <site-header></site-header>
+
+    <main class="container">
+      <div style="min-height: 80vh;">
+        <h1 class="title">Set Difference</h1>
+        <br>
+        <div class="columns">
+          <!-- Set 1 -->
+          <div class="column">
+            <h3 class="subtitle" style="font-weight: bolder;">Set 1</h3>
+            <div class="columns">
+              <div class="column">
+                <div class="buttons has-addons is-right" id="set1-separators">
+                  <button type="button" class="button is-dark is-active" data-separator-set="0" data-separator=",">,</button>
+                  <button type="button" class="button is-dark" data-separator-set="0" data-separator=".">.</button>
+                  <button type="button" class="button is-dark" data-separator-set="0" data-separator="&#10;">Column</button>
+                  <button type="button" class="button is-dark" data-separator-set="0" data-separator="&#9;">Row</button>
+                </div>
+              </div>
+            </div>
+            <textarea class="textarea" id="set1-input" rows="8" placeholder="Enter items for Set 1"></textarea>
+          </div>
+
+          <!-- Set 2 -->
+          <div class="column">
+            <h3 class="subtitle" style="font-weight: bolder;">Set 2</h3>
+            <div class="columns">
+              <div class="column">
+                <div class="buttons has-addons is-right" id="set2-separators">
+                  <button type="button" class="button is-dark is-active" data-separator-set="1" data-separator=",">,</button>
+                  <button type="button" class="button is-dark" data-separator-set="1" data-separator=".">.</button>
+                  <button type="button" class="button is-dark" data-separator-set="1" data-separator="&#10;">Column</button>
+                  <button type="button" class="button is-dark" data-separator-set="1" data-separator="&#9;">Row</button>
+                </div>
+              </div>
+            </div>
+            <textarea class="textarea" id="set2-input" rows="8" placeholder="Enter items for Set 2"></textarea>
+          </div>
+        </div>
+
+        <!-- Action buttons -->
+        <div class="columns">
+          <div class="column">
+            <div class="buttons is-grouped is-centered">
+              <button class="button is-primary" type="button" id="btn-difference">Difference</button>
+              &nbsp;
+              <button class="button is-info" type="button" id="btn-union">Union</button>
+              &nbsp;
+              <button class="button is-danger" type="button" id="btn-swap">Swap</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Result -->
+        <div class="columns">
+          <div class="column is-three-fifths is-offset-one-fifth">
+            <textarea class="textarea" id="set-output" rows="8" readonly placeholder="Output will appear here"></textarea>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="/js/register-sw.js"></script>
+  <script src="/js/set-diff.js"></script>
+</body>
+</html>

@@ -1,14 +1,100 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.ico" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Alan Romano's Personal Website</title>
-    <script type="module" crossorigin src="/assets/index-NK7kkUH8.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/index--zfwGR_E.css">
-  <link rel="manifest" href="/manifest.webmanifest"><script id="vite-plugin-pwa:register-sw" src="/registerSW.js"></script></head>
-  <body>
-    <div id="root"></div>
-  </body>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Alan Romano's Personal Website</title>
+  <meta name="Description" content="Homepage of Alan Romano's personal website.">
+  <link rel="icon" type="image/x-icon" href="/favicon.ico">
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/manifest.json">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="stylesheet" href="/css/site.min.css">
+  <script>try { const theme = localStorage.getItem('theme'); document.documentElement.setAttribute('data-theme', theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')); } catch { document.documentElement.setAttribute('data-theme', 'light'); }</script>
+  <script src="/js/components/icons.js"></script>
+  <script src="/js/components/site-header.js"></script>
+  <script type="speculationrules">
+  {
+    "prerender": [
+      {
+        "where": {
+          "and": [
+            { "href_matches": "/*" },
+            { "not": { "href_matches": ["/papers/*", "*.pdf", "https://*"] } }
+          ]
+        },
+        "eagerness": "moderate"
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <div class="App">
+    <site-header></site-header>
+
+    <main class="container">
+      <div class="home">
+        <br>
+        <picture class="image">
+          <source type="image/avif" srcset="/images/headshot-400.avif 400w, /images/headshot-720.avif 720w" sizes="(min-width: 1024px) 20vw, 50vw">
+          <img width="720" height="720" fetchpriority="high" src="/images/headshot-720.jpg" alt="Headshot of Alan Romano">
+        </picture>
+        <br>
+        <div class="readable-content">
+          <p>
+            Hi! My name is Alan Romano. I am a doctoral graduate at the
+            University of Southern California under the advisement of&nbsp;<a href="https://weihang-wang.github.io/" target="_blank" rel="noopener noreferrer">Dr. Weihang Wang</a>.
+            My research interests include&nbsp;<a href="https://webassembly.org/" target="_blank" rel="noopener noreferrer">WebAssembly</a>&nbsp;development and debugging as well as flaky test detection.
+          </p>
+        </div>
+
+        <br>
+        <h3 class="title">News & Updates</h3>
+        <div class="readable-content">
+          <p>
+            <b>March 31, 2025:</b>&nbsp;I am excited to be joining the AI Platform team at&nbsp;<a href="https://www.accrete.ai/" target="_blank" rel="noopener noreferrer">Accrete</a>!
+          </p>
+          <p>
+            <b>May 28, 2024:</b>&nbsp;I successfully defended my dissertation, &quot;Static Program Analyses for WebAssembly&quot;!
+          </p>
+          <p>
+            <b>May 4, 2023:</b>&nbsp;<a href="/function-inlining.html">&quot;When Function Inlining Meets WebAssembly: Counterintuitive Impacts on Runtime Performance&quot;</a> accepted to&nbsp;<a href="https://2023.esec-fse.org/track/fse-2023-research-papers" target="_blank" rel="noopener noreferrer">ESEC/FSE 2023</a>!
+          </p>
+          <p>
+            <b>January 25, 2023:</b>&nbsp;<a href="/waspur.html">&quot;Automated WebAssembly Function Purpose Identification With Semantics-Aware Analysis&quot;</a> accepted to&nbsp;<a href="https://www2023.thewebconf.org/" target="_blank" rel="noopener noreferrer">TheWebConf 2023</a>!
+          </p>
+          <p>
+            <b>August 22, 2022:</b>&nbsp;I'm excited to transfer with my advisor to the University of Southern California to continue my PhD studies!
+          </p>
+          <p>
+            <b>December 10, 2021:</b>&nbsp;I'm honored to receive the <b>UB CSE Best Graduate Research Award</b>!
+          </p>
+          <p>
+            <b>December 6, 2021:</b>&nbsp;<a href="/wobfuscator.html">&quot;Wobfuscator: Obfuscating JavaScript Malware via Opportunistic Translation to WebAssembly&quot;</a> accepted to&nbsp;<a href="https://www.ieee-security.org/TC/SP2022/program-papers.html" target="_blank" rel="noopener noreferrer">S&P 2022</a>!
+          </p>
+          <p>
+            <b>July 7, 2021:</b>&nbsp;<a href="/compiler-bugs.html">&quot;An Empirical Study of Bugs in WebAssembly Compilers&quot;</a> accepted to&nbsp;<a href="https://conf.researchr.org/track/ase-2021/ase-2021-papers" target="_blank" rel="noopener noreferrer">ASE 2021</a>!
+          </p>
+          <p>
+            <b>December 15, 2020:</b>&nbsp;<a href="/flakyui.html">&quot;An Empirical Analysis of UI-based Flaky Tests&quot;</a> accepted to&nbsp;<a href="https://conf.researchr.org/track/icse-2021/icse-2021-papers" target="_blank" rel="noopener noreferrer">ICSE 2021</a>!
+          </p>
+          <p>
+            <b>July 30, 2020:</b>&nbsp;<a href="/minerray.html">MinerRay</a> paper accepted to&nbsp;<a href="https://conf.researchr.org/track/ase-2020/ase-2020-papers" target="_blank" rel="noopener noreferrer">ASE 2020</a>!
+          </p>
+          <p>
+            <b>July 3, 2020:</b>&nbsp;<a href="/wasim.html">WASim</a> paper accepted to&nbsp;<a href="https://conf.researchr.org/track/ase-2020/ase-2020-tool-demonstrations" target="_blank" rel="noopener noreferrer">ASE Demo 2020</a>!
+          </p>
+          <p>
+            <b>February 20, 2020:</b>&nbsp;<a href="/wasmview.html">WasmView</a> paper accepted to&nbsp;<a href="https://conf.researchr.org/track/icse-2020/Demonstrations" target="_blank" rel="noopener noreferrer">ICSE Demo 2020</a>!
+          </p>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="/js/register-sw.js"></script>
+</body>
 </html>

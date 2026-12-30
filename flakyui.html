@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Alan Romano | Flaky UI Tests</title>
+  <meta name="Description" content="An Empirical Analysis of UI-based Flaky Tests">
+  <link rel="icon" type="image/x-icon" href="/favicon.ico">
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/manifest.json">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="stylesheet" href="/css/site.min.css">
+  <script>try { const theme = localStorage.getItem('theme'); document.documentElement.setAttribute('data-theme', theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')); } catch { document.documentElement.setAttribute('data-theme', 'light'); }</script>
+  <script src="/js/components/icons.js"></script>
+  <script src="/js/components/site-header.js"></script>
+  <script src="/js/components/paper-links.js"></script>
+  <script src="/js/components/video-embed.js"></script>
+  <script type="speculationrules">
+  {
+    "prerender": [
+      {
+        "where": {
+          "and": [
+            { "href_matches": "/*" },
+            { "not": { "href_matches": ["/papers/*", "*.pdf", "https://*"] } }
+          ]
+        },
+        "eagerness": "moderate"
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <div class="App">
+    <site-header></site-header>
+
+    <main class="container">
+      <div>
+        <h1 class="title title-fit">An Empirical Analysis of UI-based Flaky Tests</h1>
+
+        <video-embed youtube="3N49nCGo5u0"
+                     frame-title="ui-flaky-test-presentation"
+                     alt="An Empirical Analysis of UI-Based Flaky Tests Presentation Video"></video-embed>
+
+        <div class="readable-content">
+          <paper-links doi="10.1109/ICSE43902.2021.00141"
+                       pdf="https://arxiv.org/abs/2103.02669"
+                       label="Paper Link"></paper-links>
+
+          <p>
+            Flaky tests are tests that produce different results on different runs without making any changes to the test or the code under test. These tests are unreliable, and they have been found to impact test-suites in large industrial projects. As a result, flaky tests have become an active area of research. Most of this research focuses on traditional unit tests found in non-interactive, non-UI projects. For this reason, we perform a study on these UI flaky tests to identify their root causes, how they manifest, and how they are fixed.
+          </p>
+          <br>
+          <p>
+            The data of our study can be found in the&nbsp;<a href="https://ui-flaky-test.github.io" target="_blank" rel="noopener noreferrer">project website and GitHub repo</a>.
+          </p>
+          <br><br>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="/js/register-sw.js"></script>
+</body>
+</html>

@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Alan Romano | MinerRay</title>
+  <meta name="Description" content="MinerRay: Semantics-Aware Analysis for Ever-Evolving Cryptojacking Detection">
+  <link rel="icon" type="image/x-icon" href="/favicon.ico">
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/manifest.json">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="stylesheet" href="/css/site.min.css">
+  <script>try { const theme = localStorage.getItem('theme'); document.documentElement.setAttribute('data-theme', theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')); } catch { document.documentElement.setAttribute('data-theme', 'light'); }</script>
+  <script src="/js/components/icons.js"></script>
+  <script src="/js/components/site-header.js"></script>
+  <script src="/js/components/paper-links.js"></script>
+  <script src="/js/components/video-embed.js"></script>
+  <script type="speculationrules">
+  {
+    "prerender": [
+      {
+        "where": {
+          "and": [
+            { "href_matches": "/*" },
+            { "not": { "href_matches": ["/papers/*", "*.pdf", "https://*"] } }
+          ]
+        },
+        "eagerness": "moderate"
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <div class="App">
+    <site-header></site-header>
+
+    <main class="container">
+      <div>
+        <h1 class="title title-fit">MinerRay: Semantics-Aware Analysis for Ever-Evolving Cryptojacking Detection</h1>
+
+        <video-embed youtube="iZzxrVglik0"
+                     frame-title="minerray-demo"
+                     alt="MinerRay Presentation Video"></video-embed>
+
+        <div class="readable-content">
+          <paper-links doi="10.1145/3324884.3416580"
+                       pdf="/MinerRay_Semantics_Aware_Analysis_for_Ever_Evolving_Cryptojacking_Detection.pdf"></paper-links>
+
+          <p>
+            MinerRay is a tool designed to detect malicious in-browser cryptominers hidden in webpages. This tool uses a cross-language detection strategy between WebAssembly and JavaScript that allows it to detect miners that exclusively use on language or perform their operations across the language boundary.
+          </p>
+          <br>
+          <p>
+            This tool performs static analysis on WebAssembly and JavaScript by creating langauge abstractons in both languages to model cryptographic hashing operations. Using these abstractons, a control-flow graph is constructed to follow the hashing operations sequentially, and this graph is scanned to detect certain patterns unique to proof-of-work algorithms used in cryptocurrency mining.
+          </p>
+          <br>
+          <p>
+            The source code for MinerRay is available at its&nbsp;<a href="https://github.com/miner-ray/miner-ray.github.io" target="_blank" rel="noopener noreferrer">GitHub repo</a>.
+          </p>
+          <br><br>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="/js/register-sw.js"></script>
+</body>
+</html>
